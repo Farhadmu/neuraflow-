@@ -100,7 +100,7 @@ function AreasInner() {
         subtitle={t("areas.subtitle")}
         actions={
           <Select value={current?.d.dma_id} onValueChange={setSelected}>
-            <SelectTrigger className="w-64 lg:hidden">
+            <SelectTrigger className="w-full sm:w-64 lg:hidden">
               <SelectValue placeholder={t("areas.choose")} />
             </SelectTrigger>
             <SelectContent>
@@ -237,7 +237,7 @@ function AreaDetail({ dma, q }: { dma: DMAInfo; q?: PriorityQueueItem }) {
       <Card>
         <Tabs defaultValue="night" className="gap-0">
           <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <TabsList>
+            <TabsList className="w-full overflow-x-auto sm:w-auto">
               <TabsTrigger value="night">
                 <MoonIcon />
                 {t("areas.chart.night")}

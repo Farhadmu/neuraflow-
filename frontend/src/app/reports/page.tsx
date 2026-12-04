@@ -168,7 +168,7 @@ function ReportsInner() {
           <CardHeader>
             <CardTitle>{t("reports.byLanguage")}</CardTitle>
           </CardHeader>
-          <CardContent className="flex items-center gap-4">
+          <CardContent className="flex flex-col items-center gap-4 sm:flex-row">
             <ChartContainer config={langCfg} className="aspect-square h-40">
               <PieChart>
                 <ChartTooltip content={<ChartTooltipContent hideLabel nameKey="key" />} />
@@ -196,14 +196,14 @@ function ReportsInner() {
               {num(visible.length)} / {num(all.length)}
             </CardDescription>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+            <div className="relative w-full sm:w-56">
               <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={t("common.search")}
-                className="w-52 pl-8"
+                className="w-full pl-8"
               />
             </div>
             <ToggleGroup type="single" variant="outline" value={filter} onValueChange={(v) => v && setFilter(v)}>
@@ -231,7 +231,7 @@ function ReportsInner() {
                 <div
                   key={r.report_id}
                   className={cn(
-                    "flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-start",
+                    "nf-card-lift flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-start",
                     ambiguous && "border-warning/50 bg-warning/5"
                   )}
                 >
@@ -312,7 +312,7 @@ function ReportsInner() {
 
 function Stat({ label, value, warn }: { label: string; value: string; warn?: boolean }) {
   return (
-    <Card className={cn(warn && "border-warning/50 bg-warning/5")}>
+    <Card className={cn("nf-card-lift", warn && "border-warning/50 bg-warning/5")}>
       <CardHeader>
         <CardDescription>{label}</CardDescription>
         <CardTitle className="text-3xl font-bold tabular-nums">{value}</CardTitle>

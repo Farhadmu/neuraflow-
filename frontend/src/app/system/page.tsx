@@ -112,9 +112,9 @@ export default function SystemPage() {
             {m ? (
               <>
                 <ChartContainer config={roleCfg} className="aspect-auto h-56 w-full">
-                  <BarChart data={roleData} margin={{ left: -12, right: 8, top: 8 }}>
+                  <BarChart data={roleData} margin={{ left: -12, right: 12, top: 8, bottom: 6 }}>
                     <CartesianGrid vertical={false} />
-                    <XAxis dataKey="label" tickLine={false} axisLine={false} interval={0} tick={{ fontSize: 11 }} />
+                    <XAxis dataKey="label" tickLine={false} axisLine={false} interval={0} tick={{ fontSize: 10 }} height={48} angle={-12} textAnchor="end" />
                     <YAxis tickLine={false} axisLine={false} />
                     <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
                     <Bar isAnimationActive={false} dataKey="ms" fill="var(--color-ms)" radius={[6, 6, 0, 0]} />
@@ -183,7 +183,7 @@ export default function SystemPage() {
             <Skeleton className="h-64" />
           ) : (
             <div className="grid gap-6 lg:grid-cols-[220px_1fr_1fr]">
-              <div className="flex flex-col items-center gap-2">
+              <div className="flex min-w-0 flex-col items-center gap-2">
                 <ChartContainer config={accCfg} className="aspect-square h-44">
                   <RadialBarChart data={[{ acc }]} startAngle={90} endAngle={-270} innerRadius={62} outerRadius={84}>
                     <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
@@ -201,7 +201,7 @@ export default function SystemPage() {
                 </span>
               </div>
 
-              <div className="flex flex-col gap-2">
+              <div className="flex min-w-0 flex-col gap-2">
                 <div>
                   <h3 className="text-sm font-medium">{t("sys.matrix")}</h3>
                   <p className="text-xs text-muted-foreground">{t("sys.matrixDesc")}</p>
@@ -209,7 +209,7 @@ export default function SystemPage() {
                 <ConfusionMatrix labels={v.confusion_matrix.labels} matrix={v.confusion_matrix.matrix} />
               </div>
 
-              <div className="flex flex-col gap-2">
+              <div className="flex min-w-0 flex-col gap-2">
                 <h3 className="text-sm font-medium">{t("sys.perClass")}</h3>
                 <Table>
                   <TableHeader>
@@ -335,7 +335,7 @@ function StatCard({
   tone?: "low" | "medium" | "critical";
 }) {
   return (
-    <Card>
+    <Card className="nf-card-lift">
       <CardHeader>
         <CardDescription className="flex items-center gap-1.5">
           <Icon className="size-4" />

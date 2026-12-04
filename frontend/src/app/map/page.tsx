@@ -61,8 +61,8 @@ export default function MapPage() {
       />
 
       <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
-        <Card className="overflow-hidden p-0">
-          <div className="relative isolate z-0 h-[60vh] min-h-[420px] w-full">
+        <Card className="min-w-0 overflow-hidden p-0">
+          <div className="relative isolate z-0 h-[62vh] min-h-[540px] w-full lg:h-full">
             {dmas.data && queue.data ? (
               <DmaMap
                 dmas={dmas.data.dmas}
@@ -95,7 +95,7 @@ export default function MapPage() {
           </div>
         </Card>
 
-        <Card className="h-fit">
+        <Card className="h-fit min-w-0">
           <CardHeader>
             <CardTitle>{t("dash.queue.title")}</CardTitle>
             <CardDescription>{t("dash.queue.desc")}</CardDescription>

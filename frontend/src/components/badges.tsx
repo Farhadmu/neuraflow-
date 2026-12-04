@@ -66,9 +66,12 @@ export function ConfidenceMeter({
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <div className={cn("flex min-w-24 items-center gap-2", className)}>
-          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
-            <div className={cn("h-full rounded-full transition-all", tone)} style={{ width: `${pct}%` }} />
+        <div className={cn("flex min-w-20 items-center gap-2 sm:min-w-24", className)}>
+          <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted/80">
+            <div
+              className={cn("h-full rounded-full transition-all duration-700 ease-out", tone)}
+              style={{ width: `${pct}%` }}
+            />
           </div>
           <span className="w-9 text-right text-xs tabular-nums text-muted-foreground">{num(pct)}%</span>
           {degraded && <WifiOffIcon className="size-3.5 text-destructive" />}
@@ -126,7 +129,11 @@ export function ScoreRing({ score, size = 88 }: { score: number; size?: number }
   const pct = Math.max(0, Math.min(100, score));
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
-      <svg viewBox="0 0 100 100" className="size-full -rotate-90">
+      <svg
+        viewBox="0 0 100 100"
+        className="size-full -rotate-90"
+        style={{ filter: `drop-shadow(0 0 6px color-mix(in oklch, ${color} 28%, transparent))` }}
+      >
         <circle cx="50" cy="50" r={r} fill="none" stroke="var(--muted)" strokeWidth="9" />
         <circle
           cx="50"
@@ -138,7 +145,7 @@ export function ScoreRing({ score, size = 88 }: { score: number; size?: number }
           strokeLinecap="round"
           strokeDasharray={c}
           strokeDashoffset={c - (pct / 100) * c}
-          style={{ transition: "stroke-dashoffset 0.8s ease" }}
+          style={{ transition: "stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1)" }}
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">

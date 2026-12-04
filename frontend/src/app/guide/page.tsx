@@ -63,7 +63,7 @@ export default function GuidePage() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {STEPS.map((s, i) => (
-          <Card key={s.title} className="relative">
+          <Card key={s.title} className="nf-card-lift group relative">
             <CardHeader>
               <div className="flex items-center gap-3">
                 <span className="flex size-9 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
@@ -78,7 +78,7 @@ export default function GuidePage() {
               <Button variant="link" className="px-0" asChild>
                 <Link href={s.href}>
                   {t("common.open")}
-                  <ArrowRightIcon data-icon="inline-end" />
+                  <ArrowRightIcon data-icon="inline-end" className="transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </Button>
             </CardContent>

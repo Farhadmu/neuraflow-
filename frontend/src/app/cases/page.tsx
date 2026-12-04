@@ -270,7 +270,7 @@ function CaseCard({ c, onOpen }: { c: OperationalCase; onOpen: () => void }) {
   const { t, lang, num, date } = useI18n();
   const next = suggestedAction(c);
   return (
-    <Card className="relative cursor-pointer overflow-hidden transition-shadow hover:shadow-md" onClick={onOpen}>
+    <Card className="nf-card-lift relative cursor-pointer overflow-hidden" onClick={onOpen}>
       <div className={cn("absolute inset-y-0 left-0 w-1", LEVEL_BAR[scoreLevel(c.priority_score)])} />
       <CardHeader>
         <CardDescription className="flex items-center justify-between gap-2">
@@ -489,7 +489,7 @@ function CaseSheet({
                         {t("cases.guard")}
                       </p>
                     )}
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                       {actions.map((a) => {
                         const Icon = ACTION_META[a].icon;
                         const locked = ACTION_META[a].needsReview && pending;
@@ -538,7 +538,7 @@ function CaseSheet({
               <Separator />
 
               <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="font-medium">{t("cases.audit")}</h3>
                     <p className="text-xs text-muted-foreground">{t("cases.auditDesc")}</p>

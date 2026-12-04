@@ -154,14 +154,14 @@ export default function DashboardPage() {
 
       <div className="grid gap-4 lg:grid-cols-5">
         {top && (
-          <Card data-tour="top" className="relative overflow-hidden lg:col-span-3">
+          <Card data-tour="top" className="nf-hero-glow nf-card-lift relative overflow-hidden lg:col-span-3">
             <div className={cn("absolute inset-y-0 left-0 w-1.5", LEVEL_BAR[scoreLevel(top.priority_score)])} />
             <CardHeader>
               <CardDescription className="flex items-center gap-1.5 font-medium text-destructive">
                 <SirenIcon className="size-4" />
                 {t("dash.top")}
               </CardDescription>
-              <CardTitle className="text-2xl">{top.dma_name}</CardTitle>
+              <CardTitle className="text-xl sm:text-2xl">{top.dma_name}</CardTitle>
               <CardDescription className="flex flex-wrap items-center gap-2">
                 <span className="font-mono text-xs">{top.dma_id}</span>
                 <LevelBadge score={top.priority_score} />
@@ -215,7 +215,7 @@ export default function DashboardPage() {
           </Card>
         )}
 
-        <div data-tour="kpi" className="grid grid-cols-2 gap-4 lg:col-span-2">
+        <div data-tour="kpi" className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-2">
           <Kpi icon={SirenIcon} tone="text-destructive bg-destructive/10" label={t("dash.kpi.urgent")} value={num(urgent)} hint={t("dash.kpi.urgentHint")} sub={`/ ${num(items.length)}`} />
           <Kpi icon={FolderKanbanIcon} tone="text-info bg-info/10" label={t("dash.kpi.cases")} value={num(activeCases)} hint={t("dash.kpi.casesHint")} href="/cases" />
           <Kpi icon={TruckIcon} tone="text-success bg-success/10" label={t("dash.kpi.crews")} value={num(freeCrews)} hint={t("dash.kpi.crewsHint")} sub={crews.data ? `/ ${num(crews.data.crews.length)}` : undefined} href="/cases" />
@@ -323,7 +323,11 @@ export default function DashboardPage() {
               </TableHeader>
               <TableBody>
                 {items.map((x) => (
-                  <TableRow key={x.dma_id} className="cursor-pointer" onClick={() => open(x)}>
+                  <TableRow
+                    key={x.dma_id}
+                    className="group cursor-pointer transition-colors hover:bg-primary/[0.04]"
+                    onClick={() => open(x)}
+                  >
                     <TableCell className="pl-6">
                       <span
                         className={cn(
@@ -363,7 +367,7 @@ export default function DashboardPage() {
                       )}
                     </TableCell>
                     <TableCell className="pr-6">
-                      <ChevronRightIcon className="size-4 text-muted-foreground" />
+                      <ChevronRightIcon className="size-4 text-muted-foreground transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary" />
                     </TableCell>
                   </TableRow>
                 ))}
@@ -377,7 +381,7 @@ export default function DashboardPage() {
                 key={x.dma_id}
                 type="button"
                 onClick={() => open(x)}
-                className="flex items-center gap-3 px-4 py-3 text-left active:bg-muted"
+                className="group flex items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-muted/60 active:bg-muted"
               >
                 <span
                   className={cn(
@@ -426,15 +430,15 @@ function Kpi({
   href?: string;
 }) {
   const body = (
-    <Card className={cn("h-full gap-3", href && "transition-shadow hover:shadow-md")}>
+    <Card className={cn("nf-card-lift h-full gap-3", href && "cursor-pointer")}>
       <CardHeader>
-        <div className={cn("flex size-9 items-center justify-center rounded-lg", tone)}>
+        <div className={cn("flex size-9 items-center justify-center rounded-lg transition-transform duration-200 group-hover/card:scale-105", tone)}>
           <Icon className="size-4" />
         </div>
       </CardHeader>
       <CardContent className="flex flex-col gap-0.5">
         <div className="flex items-baseline gap-1">
-          <span className="text-3xl font-bold tabular-nums tracking-tight">{value}</span>
+          <span className="text-2xl font-bold tabular-nums tracking-tight sm:text-3xl">{value}</span>
           {sub && <span className="text-sm text-muted-foreground">{sub}</span>}
         </div>
         <span className="text-sm font-medium">{label}</span>

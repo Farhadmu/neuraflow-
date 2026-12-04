@@ -57,8 +57,17 @@ export function AppSidebar() {
       const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
       return (
         <SidebarMenuItem key={item.href}>
-          <SidebarMenuButton asChild isActive={active} tooltip={t(item.key)} size="lg" className="h-10">
+          <SidebarMenuButton
+            asChild
+            isActive={active}
+            tooltip={t(item.key)}
+            size="lg"
+            className="group/nav relative h-10 transition-all duration-150 data-[active=true]:bg-primary/10 data-[active=true]:font-semibold data-[active=true]:text-primary"
+          >
             <Link href={item.href} onClick={() => setOpenMobile(false)}>
+              {active && (
+                <span className="absolute inset-y-1.5 left-0 w-1 rounded-r-full bg-primary group-data-[collapsible=icon]:hidden" />
+              )}
               <Icon />
               <span>{t(item.key)}</span>
             </Link>

@@ -166,7 +166,7 @@ export function DmaDetailSheet({
 
           <Tabs value={tab} onValueChange={setTab} className="flex min-h-0 flex-1 flex-col gap-0">
             <div className="border-b px-5 py-3">
-              <TabsList className="w-full">
+              <TabsList className="w-full overflow-x-auto">
                 <TabsTrigger value="summary">{t("detail.summary")}</TabsTrigger>
                 <TabsTrigger value="evidence">{t("detail.evidence")}</TabsTrigger>
                 <TabsTrigger value="score">{t("detail.score")}</TabsTrigger>
@@ -352,7 +352,7 @@ export function DmaDetailSheet({
                         <YAxis
                           type="category"
                           dataKey="label"
-                          width={130}
+                          width={112}
                           tickLine={false}
                           axisLine={false}
                           tick={{ fontSize: 12 }}

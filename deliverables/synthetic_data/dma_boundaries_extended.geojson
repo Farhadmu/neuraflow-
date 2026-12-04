@@ -1,0 +1,309 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "dma_id": "DMA-BRD-005",
+        "name": "Johnson Road",
+        "zone_code": "BRD",
+        "population_est": 29000,
+        "pipe_km_est": 11.0,
+        "boundary_is_generated": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              90.40826,
+              23.72136
+            ],
+            [
+              90.41414,
+              23.72136
+            ],
+            [
+              90.41414,
+              23.72664
+            ],
+            [
+              90.40826,
+              23.72664
+            ],
+            [
+              90.40826,
+              23.72136
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "dma_id": "DMA-DHN-003",
+        "name": "Dhanmondi Rd 27 West",
+        "zone_code": "DHN",
+        "population_est": 31000,
+        "pipe_km_est": 12.4,
+        "boundary_is_generated": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              90.3794,
+              23.7434
+            ],
+            [
+              90.3854,
+              23.7434
+            ],
+            [
+              90.3854,
+              23.7488
+            ],
+            [
+              90.3794,
+              23.7488
+            ],
+            [
+              90.3794,
+              23.7434
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "dma_id": "DMA-GUL-014",
+        "name": "Mohammadpur Beribadh",
+        "zone_code": "GUL",
+        "population_est": 42000,
+        "pipe_km_est": 18.2,
+        "boundary_is_generated": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              90.366,
+              23.754
+            ],
+            [
+              90.371,
+              23.754
+            ],
+            [
+              90.371,
+              23.759
+            ],
+            [
+              90.366,
+              23.759
+            ],
+            [
+              90.366,
+              23.754
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "dma_id": "DMA-JTR-002",
+        "name": "Jatrabari Kadamtali",
+        "zone_code": "JTR",
+        "population_est": 47000,
+        "pipe_km_est": 19.6,
+        "boundary_is_generated": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              90.43982,
+              23.70722
+            ],
+            [
+              90.44638,
+              23.70722
+            ],
+            [
+              90.44638,
+              23.71318
+            ],
+            [
+              90.43982,
+              23.71318
+            ],
+            [
+              90.43982,
+              23.70722
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "dma_id": "DMA-MDP-007",
+        "name": "Mirpur-10 Block A",
+        "zone_code": "MDP",
+        "population_est": 55000,
+        "pipe_km_est": 22.0,
+        "boundary_is_generated": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              90.366,
+              23.805
+            ],
+            [
+              90.371,
+              23.805
+            ],
+            [
+              90.371,
+              23.81
+            ],
+            [
+              90.366,
+              23.81
+            ],
+            [
+              90.366,
+              23.805
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "dma_id": "DMA-MDP-019",
+        "name": "Mirpur-12 Pallabi",
+        "zone_code": "MDP",
+        "population_est": 61000,
+        "pipe_km_est": 24.5,
+        "boundary_is_generated": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              90.35322,
+              23.81892
+            ],
+            [
+              90.36018,
+              23.81892
+            ],
+            [
+              90.36018,
+              23.82528
+            ],
+            [
+              90.35322,
+              23.82528
+            ],
+            [
+              90.35322,
+              23.81892
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "dma_id": "DMA-MOT-012",
+        "name": "Motijheel Commercial",
+        "zone_code": "MOT",
+        "population_est": 12000,
+        "pipe_km_est": 8.3,
+        "boundary_is_generated": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              90.41467,
+              23.72827
+            ],
+            [
+              90.42033,
+              23.72827
+            ],
+            [
+              90.42033,
+              23.73333
+            ],
+            [
+              90.41467,
+              23.73333
+            ],
+            [
+              90.41467,
+              23.72827
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "dma_id": "DMA-UTT-011",
+        "name": "Uttara Sector 7",
+        "zone_code": "UTT",
+        "population_est": 38000,
+        "pipe_km_est": 15.1,
+        "boundary_is_generated": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              90.3954,
+              23.872
+            ],
+            [
+              90.4016,
+              23.872
+            ],
+            [
+              90.4016,
+              23.8776
+            ],
+            [
+              90.3954,
+              23.8776
+            ],
+            [
+              90.3954,
+              23.872
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

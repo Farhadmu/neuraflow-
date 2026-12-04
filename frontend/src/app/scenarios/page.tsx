@@ -167,7 +167,7 @@ export default function ScenariosPage() {
         {SCENARIOS.map(({ id, icon: Icon }) => {
           const active = q.active_scenarios.includes(id);
           return (
-            <Card key={id} className={cn("transition-shadow hover:shadow-md", active && "border-primary/50 ring-1 ring-primary/30")}>
+            <Card key={id} className={cn("nf-card-lift", active && "border-primary/50 ring-1 ring-primary/30")}>
               <CardHeader>
                 <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <Icon className="size-5" />
@@ -199,7 +199,7 @@ export default function ScenariosPage() {
       </div>
 
       {result && (
-        <div ref={resultRef} className="scroll-mt-20">
+        <div ref={resultRef} className="animate-nf-fade-up scroll-mt-20">
           <ResultPanel key={`${result.label}-${result.after.generated_at}`} label={result.label} before={result.before} after={result.after} />
         </div>
       )}

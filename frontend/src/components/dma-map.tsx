@@ -53,7 +53,7 @@ export default function DmaMap({
   const tiles = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 
   return (
-    <MapContainer key={dark ? "dark" : "light"} center={[23.78, 90.39]} zoom={12} scrollWheelZoom className="size-full" style={{ minHeight: 420 }}>
+    <MapContainer key={dark ? "dark" : "light"} center={[23.78, 90.39]} zoom={12} scrollWheelZoom className="size-full" style={{ minHeight: 540 }}>
       <TileLayer
         url={tiles}
         className={dark ? "map-tiles-dark" : undefined}

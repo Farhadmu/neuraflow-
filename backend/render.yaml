@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: neuraflow-api
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DATA_PACK_DIR
+        value: Data_Pack/Data_Pack
+      - key: OPERATIONAL_CLOCK_UTC
+        value: 2025-12-01T18:30:00Z
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: ALLOW_SQLITE_FALLBACK
+        value: "false"
